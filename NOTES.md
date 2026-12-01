@@ -42,7 +42,7 @@ Because listUsers() returns the internal array, anything that mutates the result
 tests/users.test.js:9-14, "GET /users returns the seeded list", checks for a 200, that the body is an array, and that it has length 2. It doesn't check the contents of the users, and it doesn't cover the empty-list case.
 
 
-Headless command is claude -p "List every HTTP endpoint defined in routes/*.js (method + path), then say whether each appears in docs/api.md. Output a short markdown table. Do not modify any files." --allowedTools "Read,Grep,Glob" --max-turns 8 2>&1 | head -40; git status --short
+Headless command is claude -p "List every HTTP endpoint defined in routes/*.js (method + path), then say whether each appears in docs/api.md. Output a short markdown table. Do not modify any .js files." --allowedTools "Read","Grep","Glob" --max-turns 8 2>&1 | head -40; git status --short
 Read, Grep and Glob were locked down
 
 docs\api.md is created from headless command.  This is the contents.# API reference
@@ -83,3 +83,4 @@ Updates an existing user. Body may include `name`, `email`, or both. Returns the
 
 
 Hook is a PostToolUse and its a react hook which calls lint after a file is edited.   Permissions are Edit|Write
+I created tests/tests.md with the single line Hello World. The file didn't exist, so this is a new file, not an edit. It's untracked and uncommitted. The lint hook ran after the write and reported nothing, which is expected because it only checks .js files.
