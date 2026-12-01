@@ -1,7 +1,7 @@
 ---
 name: audit-routes
 description: Audit Express routes against this project's conventions and report violations without changing any files
-allowed-tools: Read Grep Glob
+allowed-tools: Read, Grep, Glob
 ---
 
 Review every file in `routes/` and check each against the conventions in CLAUDE.md:
