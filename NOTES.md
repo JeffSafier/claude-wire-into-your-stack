@@ -82,5 +82,5 @@ Updates an existing user. Body may include `name`, `email`, or both. Returns the
 
 
 
-Hook is a PostToolUse and its a react hook which calls lint after a file is edited.   Permissions are Edit|Write
+Hook is a PostToolUse hook that runs lint after a file is edited. The matcher is `Edit|Write` and the command is `npm run lint 1>&2 || exit 2` (lint output goes to stderr, and a lint failure exits 2 so Claude sees it).
 I created tests/tests.md with the single line Hello World. The file didn't exist, so this is a new file, not an edit. It's untracked and uncommitted. The lint hook ran after the write and reported nothing, which is expected because it only checks .js files.
